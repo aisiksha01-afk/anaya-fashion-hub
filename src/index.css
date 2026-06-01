@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body text-charcoal bg-pearl;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-burgundy-700 text-white px-6 py-3 font-body font-700 tracking-wider uppercase text-sm hover:bg-burgundy-800 transition-all duration-300 active:scale-95 inline-flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply border-2 border-burgundy-700 text-burgundy-700 px-6 py-3 font-body font-700 tracking-wider uppercase text-sm hover:bg-burgundy-700 hover:text-white transition-all duration-300 active:scale-95 inline-flex items-center gap-2;
+  }
+  .btn-whatsapp {
+    @apply bg-green-500 text-white px-6 py-3 font-body font-700 tracking-wider uppercase text-sm hover:bg-green-600 transition-all duration-300 active:scale-95 inline-flex items-center gap-2 rounded-sm;
+  }
+  .section-title {
+    @apply font-display text-3xl md:text-4xl text-charcoal mb-2;
+  }
+  .section-subtitle {
+    @apply font-script text-burgundy-700 text-xl;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+  .ornament {
+    @apply text-gold text-2xl select-none;
+  }
+}
+
+@layer utilities {
+  .font-700 {
+    font-weight: 700;
+  }
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, #f0e8e0 25%, #f8f2ec 50%, #f0e8e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #faf7f4; }
+::-webkit-scrollbar-thumb { background: #ad183b; border-radius: 3px; }
+
+/* Page transition */
+.page-enter {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
